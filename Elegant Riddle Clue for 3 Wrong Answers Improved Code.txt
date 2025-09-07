@@ -1,0 +1,261 @@
+Elegant Riddle Clue for 3 Wrong Answers Improved Code
+
+<style>
+  /* This is a standard best-practice rule. It tells the browser to include
+    padding and borders in an element's total width and height, which
+    prevents unexpected overflow and makes layouts much more predictable.
+  */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  /* --- MAIN PUZZLE CONTAINER --- */
+  #winter-puzzle {
+    font-family: 'Cinzel', serif;
+    background: #1c1c1c url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXc0NjBwYXRoPSIxMC4yIiBwYXR0ZXJuVW5pdHM9InVzZXJzcGFjZU9uVXNlIiBzdHlsZT0ib3BhY2l0eTowLjA1OyI+CiAgPHBhdGggZD0iTTAgNTAgTDUwIDAgTDUwIDYwIEwwIDYwIFogTTUwIDYwIEw2MCA1MCBMNjAgNjAgWiIgZmlsbD0iIzAwMDAwMCIvPgogIDxwYXRoIGQ9Ik0wIDEwIEwxMCAwIEwxMCA2MCAwIDYwIFogTTEwIDYwIEwwIDUwIEwxMCA1MCBaIiBmaWxsPSIjMDAwMDAwIi8+Cjwvc3ZnPg==');
+    color: #e0e0e0;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    
+    /* --- Key Fixes for fitting into your page --- */
+    width: 100%; /* Take up the full width of its container */
+    max-width: 650px; /* But don't get wider than this */
+    margin: 40px auto; /* Center it horizontally */
+
+    border: 2px solid #5a4a3a;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative corners for the main container */
+  #winter-puzzle::before,
+  #winter-puzzle::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 3px solid #7a6a5a;
+  }
+  #winter-puzzle::before {
+    top: -1px; left: -1px;
+    border-right: none;
+    border-bottom: none;
+  }
+  #winter-puzzle::after {
+    bottom: -1px; right: -1px;
+    border-left: none;
+    border-top: none;
+  }
+
+  /* Title styling */
+  #winter-puzzle h2 {
+    font-family: 'IM Fell Great Primer SC', serif;
+    color: #c0a080;
+    font-size: 2.5em;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px rgba(192, 160, 128, 0.4);
+  }
+
+  /* Riddle text styling */
+  #winter-puzzle p {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15em;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: #d0d0d0;
+  }
+  #winter-puzzle p strong {
+    color: #c0a080;
+  }
+
+  /* Input field styling */
+  #winter-puzzle input {
+    background-color: #2b2b2b;
+    color: #e0e0e0;
+    border: 1px solid #555;
+    padding: 12px;
+    width: 100%; /* Responsive width */
+    max-width: 400px; /* Max width for the input */
+    margin-bottom: 25px;
+    border-radius: 4px;
+    font-size: 1.05em;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  #winter-puzzle input:focus {
+    border-color: #7a6a5a;
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.7), 0 0 5px rgba(192, 160, 128, 0.3);
+    outline: none;
+  }
+
+  /* Button styling */
+  #winter-puzzle button {
+    background: linear-gradient(to bottom, #5a4a3a, #4a3a2a);
+    color: #f0f0f0;
+    border: 1px solid #7a6a5a;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  }
+  #winter-puzzle button:hover {
+    background: linear-gradient(to bottom, #6a5a4a, #5a4a3a);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
+    transform: translateY(-2px);
+  }
+  #winter-puzzle button:active {
+    background: #4a3a2a;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
+    transform: translateY(0);
+  }
+
+  /* Wisdom/Feedback text styling */
+  #wisdom {
+    margin-top: 30px;
+    font-style: italic;
+    color: #c0a080;
+    font-size: 1.3em;
+    min-height: 50px;
+    text-shadow: 0 0 5px rgba(192, 160, 128, 0.2);
+  }
+
+  /* --- HINT PUZZLE STYLING --- */
+  #hint-puzzle {
+    display: none;
+    border-top: 1px dashed #5a4a3a;
+    margin-top: 30px;
+    padding-top: 20px;
+    position: relative;
+  }
+  #hint-puzzle::before, #hint-puzzle::after {
+    content: '•';
+    position: absolute;
+    top: -10px;
+    font-size: 1.5em;
+    color: #c0a080;
+    line-height: 0;
+  }
+  #hint-puzzle::before { left: 15%; }
+  #hint-puzzle::after { right: 15%; }
+
+  .rune-title {
+    font-family: 'IM Fell Great Primer SC', serif;
+    color: #c0a080;
+    font-style: normal;
+    font-size: 1.4em;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 5px rgba(192, 160, 128, 0.3);
+  }
+  .rune-word {
+    font-size: 2.2em;
+    letter-spacing: 15px;
+    margin-bottom: 20px;
+    color: #e0e0e0;
+    /* Allow the runes to wrap on very small screens */
+    word-break: break-all; 
+  }
+  .rune-key {
+    margin-top: 20px;
+    font-size: 0.95em;
+    color: #a0a0a0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 15px;
+  }
+  .rune-key span {
+    background-color: #2a2a2a;
+    padding: 5px 8px;
+    border-radius: 3px;
+    border: 1px solid #4a4a4a;
+    box-shadow: inset 0 0 3px rgba(0,0,0,0.5);
+  }
+  .rune-instruction {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9em;
+    color: #b0b0b0;
+    margin-top: 20px;
+    font-style: italic;
+  }
+</style>
+
+<div id="winter-puzzle">
+  <h2>Riddle of Niflheim</h2>
+  
+  <p>The oldest mountains bear my scars.<br>
+     The patient root, splitting bedrock, knows my will.<br>
+     The lichen writes my history upon the bone-white stone.<br>
+     Born of pressure in the world's deep black,<br>
+     I outlast the star that watches me.<br>
+     I have no hands to fight, no voice to cry,<br>
+     Yet I am the final victor over all.</p>
+
+  <p><strong>What am I?</strong></p>
+  <input type="text" id="riddle-answer" placeholder="Your answer...">
+  <button onclick="checkAnswer()">Reveal the Wisdom</button>
+  <p id="wisdom"></p>
+
+<div id="hint-puzzle">
+    <p class="rune-title">A Rune-Whisper Emerges...</p>
+    <p class="rune-word">🏔️ ❄️ ⚫ 💧 🌲 💧 ❄️ ☀️ 🔥 ❄️</p>
+    <div class="rune-key">
+      <span>❄️ = E</span>
+      <span>💧 = I</span>
+      <span>🌲 = L</span>
+      <span>☀️ = N</span>
+      <span>🏔️ = R</span>
+      <span>⚫ = S</span>
+      <span>🔥 = C</span>
+    </div>
+    <p class="rune-instruction">Decipher the stone's memory.</p>
+  </div>
+
+<script>
+  // This variable will track wrong answers. It's outside the function
+  // so it doesn't reset every time the button is clicked.
+  let wrongAttempts = 0;
+
+  function checkAnswer() {
+    // Get the user's input and elements
+    var userAnswer = document.getElementById('riddle-answer').value.toLowerCase().trim();
+    var wisdom = document.getElementById('wisdom');
+    var hint = document.getElementById('hint-puzzle');
+
+    // Define all possible correct answers
+    const correctAnswers = ['endurance', 'perseverance', 'resilience', 'fortitude'];
+
+    // Check if the user's answer is correct
+    if (correctAnswers.includes(userAnswer)) {
+      wisdom.innerHTML = 'Correct.<br>The greatest strength is not the flash of a striking sword, but the will of the stone that wears the river smooth. It does not fight. It endures. And in the end, the landscape is shaped in its image.';
+      
+      // Reset the counter and hide the hint on a correct answer
+      wrongAttempts = 0;
+      hint.style.display = 'none';
+
+    } else {
+      // If the answer is wrong, increment the counter
+      wrongAttempts++;
+      
+      // Clear the input field to encourage another try
+      document.getElementById('riddle-answer').value = '';
+
+      // Check if it's time to show the hint
+      if (wrongAttempts >= 3) {
+        wisdom.innerHTML = 'The mountain\'s patience wears thin... It offers a fractured vision to guide you.';
+        hint.style.display = 'block'; // This reveals the hint puzzle
+      } else {
+        wisdom.innerHTML = 'The winterscapes do not yield its secrets so easily. Try again.';
+      }
+    }
+  }
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel&family=IM+Fell+Great+Primer+SC&display=swap" rel="stylesheet">
